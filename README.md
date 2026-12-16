@@ -40,8 +40,8 @@
 
 <br/>
 
-**[Rental & Property Management API](https://github.com/sriram1661)** &nbsp;•&nbsp;
-**[Depression Detection in Social Media (ML)](https://github.com/sriram1661)** &nbsp;•&nbsp;
-**[Handwritten Digit Recognition (DL)](https://github.com/sriram1661)**
+**[Rental & Property Management API](https://github.com/sriram1661/rental-management)** &nbsp;•&nbsp;
+**[Depression Detection in Social Media (ML)](https://github.com/sriram1661/Detecting-Signs-of-Depression-in-Social-media-text)** &nbsp;•&nbsp;
+**[Handwritten Digit Recognition (DL)](https://github.com/sriram1661/Hand-written-digit-recognition)**
 
 </div>
