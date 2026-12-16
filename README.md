@@ -1,16 +1,47 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**sriram1661/sriram1661** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img alt="Sriraam R V — Backend & Cloud Engineer" src="./assets/hero-dark.svg" width="100%">
+</picture>
 
-Here are some ideas to get you started:
+<br/>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg">
+  <img alt="Experience & Tech Stack" src="./assets/about-dark.svg" width="100%">
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
+  <img alt="GitHub Stats & Languages" src="./assets/stats-dark.svg" width="100%">
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/streak-light.svg">
+  <img alt="Contribution Streak" src="./assets/streak-dark.svg" width="100%">
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg">
+  <img alt="Featured Projects" src="./assets/projects-dark.svg" width="100%">
+</picture>
+
+<br/>
+
+**[Rental & Property Management API](https://github.com/sriram1661)** &nbsp;•&nbsp;
+**[Depression Detection in Social Media (ML)](https://github.com/sriram1661)** &nbsp;•&nbsp;
+**[Handwritten Digit Recognition (DL)](https://github.com/sriram1661)**
+
+</div>
