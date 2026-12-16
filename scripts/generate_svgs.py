@@ -1,6 +1,6 @@
 import os
-import json
-import random
+import re
+import html
 import hashlib
 import requests
 from datetime import datetime, timezone
@@ -9,27 +9,27 @@ USERNAME = "sriram1661"
 GITHUB_TOKEN = os.environ.get("GH_TOKEN", "")
 OUTPUT_DIR = "assets"
 
-# Update the 'repo' values below to match your exact repository slugs on GitHub
+# Fallback slugs if a repo is private or uses a different name
 PROJECTS = [
     {
+        "keywords": ["rental", "property"],
         "name": "Rental & Property Management API",
-        "repo": "rental-management-backend",
+        "repo": "rental-management",
         "desc": "Production backend with JWT auth, RBAC, and automated billing pipelines.",
-        "lang": "Python",
         "stack": "FastAPI • PostgreSQL • Docker",
     },
     {
+        "keywords": ["depression", "nlp", "social"],
         "name": "Depression Detection in Social Media",
-        "repo": "depression-detection-nlp",
+        "repo": "depression-detection",
         "desc": "NLP & ML classification pipeline identifying depressive markers in social text.",
-        "lang": "Python",
         "stack": "Scikit-Learn • NLP • TF-IDF",
     },
     {
+        "keywords": ["digit", "mnist", "handwritten"],
         "name": "Handwritten Digit Recognition",
         "repo": "handwritten-digit-recognition",
         "desc": "Deep learning CNN architecture trained for high-accuracy digit classification.",
-        "lang": "Python",
         "stack": "TensorFlow / Keras • CNN • MNIST",
     },
 ]
@@ -39,7 +39,6 @@ THEMES = {
         "bg": "#0b0c10",
         "card": "#111319",
         "border": "#2a1215",
-        "border_glow": "#ff2a2a",
         "text": "#f1f5f9",
         "muted": "#8b949e",
         "accent": "#ff2a2a",
@@ -54,7 +53,6 @@ THEMES = {
         "bg": "#ffffff",
         "card": "#f8fafc",
         "border": "#fecaca",
-        "border_glow": "#dc2626",
         "text": "#0f172a",
         "muted": "#475569",
         "accent": "#dc2626",
@@ -67,7 +65,6 @@ THEMES = {
     },
 }
 
-# 5x7 Pixel Bitmap Font for Pure-Typography Hero Banner
 PIXEL_FONT = {
     "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
     "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
@@ -77,24 +74,44 @@ PIXEL_FONT = {
 }
 
 
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def wrap_text(text, max_chars=34, max_lines=3):
+    words = text.split()
+    lines, current = [], []
+    for word in words:
+        trial = " ".join(current + [word])
+        if len(trial) <= max_chars:
+            current.append(word)
+        else:
+            if current:
+                lines.append(" ".join(current))
+            current = [word]
+    if current:
+        lines.append(" ".join(current))
+    return lines[:max_lines]
+
+
 def fetch_github_stats():
-    """Fetch live GitHub metrics via GraphQL API, with clean fallback defaults."""
     fallback = {
-        "commits": 420,
-        "prs": 38,
-        "issues": 19,
-        "stars": 24,
-        "repos": 18,
-        "total_contributions": 612,
-        "current_streak": 12,
-        "longest_streak": 29,
+        "commits": 0,
+        "prs": 0,
+        "issues": 0,
+        "stars": 0,
+        "repos": 11,
+        "total_contributions": 24,
+        "current_streak": 1,
+        "longest_streak": 3,
         "languages": [
             ("Python", 64.0, "#ff2a2a"),
             ("SQL", 18.0, "#dc2626"),
-            ("Shell / HCL", 11.0, "#991b1b"),
+            ("Shell", 11.0, "#991b1b"),
             ("Dockerfile", 7.0, "#f87171"),
         ],
         "weeks": [],
+        "repo_nodes": [],
     }
 
     if not GITHUB_TOKEN:
@@ -106,6 +123,9 @@ def fetch_github_stats():
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
           totalCount
           nodes {
+            name
+            url
+            description
             stargazerCount
             languages(first: 5, orderBy: {field: SIZE, direction: DESC}) {
               edges {
@@ -160,10 +180,8 @@ def fetch_github_stats():
             for idx, (name, size) in enumerate(sorted_langs)
         ]
 
-        # Compute streaks
         days = [d for w in cal["weeks"] for d in w["contributionDays"]]
-        longest = 0
-        running = 0
+        longest = running = 0
         for d in days:
             if d["contributionCount"] > 0:
                 running += 1
@@ -190,11 +208,54 @@ def fetch_github_stats():
             "current_streak": current,
             "longest_streak": longest,
             "languages": languages or fallback["languages"],
-            "weeks": cal["weeks"][-26:],  # Last 26 weeks for crisp layout
+            "weeks": cal["weeks"][-26:],
+            "repo_nodes": repos,
         }
     except Exception as exc:
         print(f"Using fallback stats ({exc})")
         return fallback
+
+
+def resolve_projects(repo_nodes):
+    """Match configured projects to real GitHub repository URLs and descriptions."""
+    resolved = []
+    for proj in PROJECTS:
+        item = dict(proj)
+        item["url"] = f"https://github.com/{USERNAME}/{proj['repo']}"
+        for node in repo_nodes:
+            haystack = f"{node['name']} {node.get('description') or ''}".lower()
+            if any(kw in haystack for kw in proj["keywords"]):
+                item["repo"] = node["name"]
+                item["url"] = node["url"]
+                if node.get("description"):
+                    item["desc"] = node["description"]
+                break
+        resolved.append(item)
+    return resolved
+
+
+def update_readme_links(resolved_projects):
+    """Update the 3 project links in README.md with the resolved repository URLs."""
+    readme_path = "README.md"
+    if not os.path.exists(readme_path):
+        return
+    with open(readme_path, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    links_block = (
+        f"**[Rental & Property Management API]({resolved_projects[0]['url']})** &nbsp;•&nbsp;\n"
+        f"**[Depression Detection in Social Media (ML)]({resolved_projects[1]['url']})** &nbsp;•&nbsp;\n"
+        f"**[Handwritten Digit Recognition (DL)]({resolved_projects[2]['url']})**"
+    )
+
+    pattern = (
+        r"\*\*\[Rental & Property Management API\]\([^\)]+\)\*\*.*?"
+        r"\*\*\[Handwritten Digit Recognition \(DL\)\]\([^\)]+\)\*\*"
+    )
+    updated, count = re.subn(pattern, links_block, content, flags=re.DOTALL)
+    if count > 0 and updated != content:
+        with open(readme_path, "w", encoding="utf-8") as f:
+            f.write(updated)
 
 
 def seeded_delay(seed_str, max_delay=1.6):
@@ -205,14 +266,10 @@ def seeded_delay(seed_str, max_delay=1.6):
 def build_hero_svg(theme_name):
     t = THEMES[theme_name]
     word = "SRIRAAM"
-    sq = 13
-    gap = 3
-    letter_gap = 14
-    start_x = 46
-    start_y = 48
+    sq, gap, letter_gap = 13, 3, 14
+    start_x, start_y = 46, 48
 
     rects = []
-    # Background subtle matrix grid
     for row in range(13):
         for col in range(48):
             gx = 20 + col * (sq + gap)
@@ -221,7 +278,6 @@ def build_hero_svg(theme_name):
                 f'<rect x="{gx}" y="{gy}" width="{sq}" height="{sq}" rx="2" fill="{t["grid_0"]}" opacity="0.55"/>'
             )
 
-    # Pixel Typography Letters
     cursor_x = start_x
     for idx, ch in enumerate(word):
         glyph = PIXEL_FONT[ch]
@@ -237,7 +293,7 @@ def build_hero_svg(theme_name):
                     )
         cursor_x += 5 * (sq + gap) + letter_gap
 
-    svg = f"""<svg width="840" height="250" viewBox="0 0 840 250" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="840" height="250" viewBox="0 0 840 250" xmlns="http://www.w3.org/2000/svg">
   <style>
     .mono {{ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
     .px {{
@@ -265,11 +321,10 @@ def build_hero_svg(theme_name):
       $ whoami  <tspan fill="{t["accent"]}">//</tspan>  Python Backend &amp; DevOps Engineer
     </text>
     <text x="46" y="216" class="mono" font-size="12" fill="{t["muted"]}">
-      FastAPI • Django • DevOps • AI   |   Tamil Nadu, India   |   @{USERNAME}
+      FastAPI • Django • DevOps • AI   |   Tamil Nadu, India   |   @{esc(USERNAME)}
     </text>
   </g>
 </svg>"""
-    return svg
 
 
 def build_about_stack_svg(theme_name):
@@ -300,9 +355,9 @@ def build_about_stack_svg(theme_name):
             f'<g class="row" style="animation-delay:{delay}s">'
             f'{line}'
             f'<rect x="36" y="{y-6}" width="12" height="12" rx="2.5" fill="{t["accent"]}"/>'
-            f'<text x="60" y="{y+3}" class="mono" font-size="11.5" font-weight="700" fill="{t["accent"]}">[{branch}]</text>'
-            f'<text x="165" y="{y+3}" class="mono" font-size="11.5" fill="{t["text"]}">{desc}</text>'
-            f'<text x="795" y="{y+3}" text-anchor="end" class="mono" font-size="11" fill="{t["muted"]}">{tag}</text>'
+            f'<text x="60" y="{y+3}" class="mono" font-size="11.5" font-weight="700" fill="{t["accent"]}">[{esc(branch)}]</text>'
+            f'<text x="165" y="{y+3}" class="mono" font-size="11.5" fill="{t["text"]}">{esc(desc)}</text>'
+            f'<text x="795" y="{y+3}" text-anchor="end" class="mono" font-size="11" fill="{t["muted"]}">{esc(tag)}</text>'
             f"</g>"
         )
 
@@ -317,7 +372,7 @@ def build_about_stack_svg(theme_name):
             f'<g class="row" style="animation-delay:{delay}s">'
             f'<rect x="{px}" y="{py}" width="144" height="28" rx="6" fill="{t["card"]}" stroke="{t["border"]}"/>'
             f'<rect x="{px+10}" y="{py+10}" width="8" height="8" rx="1.5" fill="{t["accent"]}"/>'
-            f'<text x="{px+26}" y="{py+18}" class="mono" font-size="11.5" fill="{t["text"]}">{item}</text>'
+            f'<text x="{px+26}" y="{py+18}" class="mono" font-size="11.5" fill="{t["text"]}">{esc(item)}</text>'
             f"</g>"
         )
 
@@ -363,13 +418,12 @@ def build_stats_svg(theme_name, stats):
                 f'<rect {cls} x="{bx}" y="{by}" width="36" height="10" rx="2" fill="{color}" style="animation-delay:{delay}s"/>'
             )
         bars.append(
-            f'<text x="{bx+18}" y="52" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="{t["text"]}">{val}</text>'
+            f'<text x="{bx+18}" y="52" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="{t["text"]}">{esc(val)}</text>'
         )
         bars.append(
-            f'<text x="{bx+18}" y="208" text-anchor="middle" class="mono" font-size="10.5" fill="{t["muted"]}">{label}</text>'
+            f'<text x="{bx+18}" y="208" text-anchor="middle" class="mono" font-size="10.5" fill="{t["muted"]}">{esc(label)}</text>'
         )
 
-    # 10x10 Waffle Matrix for Languages
     waffle = []
     cells = []
     for name, pct, color in stats["languages"]:
@@ -378,8 +432,7 @@ def build_stats_svg(theme_name, stats):
     cells = (cells + [t["grid_0"]] * 100)[:100]
 
     for i, c in enumerate(cells):
-        r = i // 10
-        col = i % 10
+        r, col = i // 10, i % 10
         wx = 455 + col * 15
         wy = 60 + r * 15
         delay = round((i % 20) * 0.04, 2)
@@ -392,8 +445,8 @@ def build_stats_svg(theme_name, stats):
         ly = 74 + idx * 32
         legend.append(
             f'<rect x="625" y="{ly-9}" width="10" height="10" rx="2" fill="{color}"/>'
-            f'<text x="642" y="{ly}" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{name}</text>'
-            f'<text x="802" y="{ly}" text-anchor="end" class="mono" font-size="11" fill="{t["muted"]}">{pct}%</text>'
+            f'<text x="642" y="{ly}" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(name[:15])}</text>'
+            f'<text x="802" y="{ly}" text-anchor="end" class="mono" font-size="11" fill="{t["muted"]}">{esc(pct)}%</text>'
         )
 
     return f"""<svg width="840" height="235" viewBox="0 0 840 235" xmlns="http://www.w3.org/2000/svg">
@@ -426,8 +479,6 @@ def build_streak_svg(theme_name, stats):
             count = 0
             if w_idx < len(weeks) and d_idx < len(weeks[w_idx]["contributionDays"]):
                 count = weeks[w_idx]["contributionDays"][d_idx]["contributionCount"]
-            else:
-                count = (w_idx * 7 + d_idx) % 5
 
             if count == 0:
                 fill = t["grid_0"]
@@ -457,8 +508,8 @@ def build_streak_svg(theme_name, stats):
         sx = 478 + idx * 114
         cards.append(
             f'<rect x="{sx}" y="58" width="104" height="108" rx="8" fill="{t["card"]}" stroke="{t["border"]}"/>'
-            f'<text x="{sx+52}" y="106" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="{t["accent"]}">{val}</text>'
-            f'<text x="{sx+52}" y="132" text-anchor="middle" class="mono" font-size="8.5" fill="{t["muted"]}">{label}</text>'
+            f'<text x="{sx+52}" y="106" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="{t["accent"]}">{esc(val)}</text>'
+            f'<text x="{sx+52}" y="132" text-anchor="middle" class="mono" font-size="8.5" fill="{t["muted"]}">{esc(label)}</text>'
         )
 
     return f"""<svg width="840" height="195" viewBox="0 0 840 195" xmlns="http://www.w3.org/2000/svg">
@@ -477,24 +528,26 @@ def build_streak_svg(theme_name, stats):
 </svg>"""
 
 
-def build_projects_svg(theme_name):
+def build_projects_svg(theme_name, resolved_projects):
     t = THEMES[theme_name]
     cards = []
-    for idx, proj in enumerate(PROJECTS):
+    for idx, proj in enumerate(resolved_projects):
         px = 28 + idx * 266
         py = 56
         delay = round(0.2 + idx * 0.18, 2)
+        desc_lines = wrap_text(proj["desc"], max_chars=33, max_lines=3)
+        tspans = "".join(
+            f'<tspan x="{px+16}" dy="{0 if i == 0 else 16}">{esc(line)}</tspan>'
+            for i, line in enumerate(desc_lines)
+        )
         cards.append(
             f'<g class="card" style="animation-delay:{delay}s">'
             f'<rect x="{px}" y="{py}" width="252" height="162" rx="10" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.5"/>'
             f'<rect x="{px+16}" y="{py+18}" width="10" height="10" rx="2" fill="{t["accent"]}"/>'
-            f'<text x="{px+34}" y="{py+27}" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{proj["name"][:26]}</text>'
-            f'<foreignObject x="{px+16}" y="{py+42}" width="220" height="68">'
-            f'<div xmlns="http://www.w3.org/1999/xhtml" style="font-family:monospace;font-size:11px;line-height:1.45;color:{t["muted"]};">'
-            f'{proj["desc"]}'
-            f"</div></foreignObject>"
+            f'<text x="{px+34}" y="{py+27}" class="mono" font-size="11" font-weight="700" fill="{t["text"]}">{esc(proj["name"][:27])}</text>'
+            f'<text x="{px+16}" y="{py+54}" class="mono" font-size="10.5" fill="{t["muted"]}">{tspans}</text>'
             f'<line x1="{px+16}" y1="{py+122}" x2="{px+236}" y2="{py+122}" stroke="{t["border"]}"/>'
-            f'<text x="{px+16}" y="{py+144}" class="mono" font-size="10" fill="{t["accent"]}">{proj["stack"]}</text>'
+            f'<text x="{px+16}" y="{py+144}" class="mono" font-size="10" fill="{t["accent"]}">{esc(proj["stack"])}</text>'
             f"</g>"
         )
 
@@ -509,15 +562,17 @@ def build_projects_svg(theme_name):
     }}
   </style>
   <rect x="1" y="1" width="838" height="258" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
-  <text x="28" y="34" class="mono" font-size="12.5" font-weight="700" fill="{t["accent"]}">&gt; gh repo list {USERNAME} --featured</text>
+  <text x="28" y="34" class="mono" font-size="12.5" font-weight="700" fill="{t["accent"]}">&gt; gh repo list {esc(USERNAME)} --featured</text>
   {''.join(cards)}
-  <text x="28" y="242" class="mono" font-size="10.5" fill="{t["muted"]}">$ git status: synced • Last auto-build: {updated}</text>
+  <text x="28" y="242" class="mono" font-size="10.5" fill="{t["muted"]}">$ git status: synced • Last auto-build: {esc(updated)}</text>
 </svg>"""
 
 
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     stats = fetch_github_stats()
+    resolved_projects = resolve_projects(stats["repo_nodes"])
+    update_readme_links(resolved_projects)
 
     for theme in ("dark", "light"):
         with open(f"{OUTPUT_DIR}/hero-{theme}.svg", "w", encoding="utf-8") as f:
@@ -529,7 +584,7 @@ def main():
         with open(f"{OUTPUT_DIR}/streak-{theme}.svg", "w", encoding="utf-8") as f:
             f.write(build_streak_svg(theme, stats))
         with open(f"{OUTPUT_DIR}/projects-{theme}.svg", "w", encoding="utf-8") as f:
-            f.write(build_projects_svg(theme))
+            f.write(build_projects_svg(theme, resolved_projects))
 
     print("Generated all dark and light profile SVGs.")
 
