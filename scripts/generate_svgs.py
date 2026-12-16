@@ -262,10 +262,10 @@ def build_hero_svg(theme_name):
   {''.join(rects)}
   <g class="fade">
     <text x="46" y="192" class="mono" font-size="14" font-weight="700" fill="{t["text"]}">
-      $ whoami  <tspan fill="{t["accent"]}">//</tspan>  Python Backend Engineer &amp; Cloud/Kubernetes Builder
+      $ whoami  <tspan fill="{t["accent"]}">//</tspan>  Python Backend &amp; DevOps Engineer
     </text>
     <text x="46" y="216" class="mono" font-size="12" fill="{t["muted"]}">
-      FastAPI • PostgreSQL • Kubernetes (CKA) • Applied ML/DL   |   Tamil Nadu, India   |   @{USERNAME}
+      FastAPI • Django • DevOps • AI   |   Tamil Nadu, India   |   @{USERNAME}
     </text>
   </g>
 </svg>"""
