@@ -39,3 +39,6 @@ jobs:
           git add assets/
           git diff --staged --quiet || git commit -m "chore: update animated profile SVGs"
           git push
+concurrency:
+  group: update-profile-svgs
+  cancel-in-progress: true
