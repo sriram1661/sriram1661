@@ -573,12 +573,22 @@ def build_projects_header_svg(theme_name):
 def build_single_project_svg(theme_name, proj, idx):
     t = THEMES[theme_name]
     delay = round(0.15 + idx * 0.16, 2)
+
+    title_lines = wrap_text(proj["name"], max_chars=28, max_lines=2)
+    title_tspans = "".join(
+        f'<tspan x="35" dy="{0 if i == 0 else 15}">{esc(line)}</tspan>'
+        for i, line in enumerate(title_lines)
+    )
+
+    # Shift description down when the title wraps to 2 lines
+    desc_y = 74 if len(title_lines) > 1 else 58
     desc_lines = wrap_text(proj["desc"], max_chars=34, max_lines=3)
-    tspans = "".join(
+    desc_tspans = "".join(
         f'<tspan x="18" dy="{0 if i == 0 else 17}">{esc(line)}</tspan>'
         for i, line in enumerate(desc_lines)
     )
-    return f"""<svg width="272" height="168" viewBox="0 0 272 168" xmlns="http://www.w3.org/2000/svg">
+
+    return f"""<svg width="272" height="178" viewBox="0 0 272 178" xmlns="http://www.w3.org/2000/svg">
   <style>
     .mono {{ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
     .card {{ opacity: 0; animation: rise 0.55s ease forwards; }}
@@ -588,13 +598,13 @@ def build_single_project_svg(theme_name, proj, idx):
     }}
   </style>
   <g class="card" style="animation-delay:{delay}s">
-    <rect x="1" y="1" width="270" height="166" rx="10" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+    <rect x="1" y="1" width="270" height="176" rx="10" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.5"/>
     <rect x="18" y="20" width="10" height="10" rx="2" fill="{t["accent"]}"/>
-    <text x="35" y="29" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(proj["name"][:27])}</text>
-    <text x="18" y="58" class="mono" font-size="10.5" fill="{t["muted"]}">{tspans}</text>
-    <line x1="18" y1="126" x2="254" y2="126" stroke="{t["border"]}"/>
-    <text x="18" y="148" class="mono" font-size="10" fill="{t["accent"]}">{esc(proj["stack"])}</text>
-    <text x="254" y="148" text-anchor="end" class="mono" font-size="10" fill="{t["muted"]}">↗</text>
+    <text x="35" y="29" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{title_tspans}</text>
+    <text x="18" y="{desc_y}" class="mono" font-size="10.5" fill="{t["muted"]}">{desc_tspans}</text>
+    <line x1="18" y1="136" x2="254" y2="136" stroke="{t["border"]}"/>
+    <text x="18" y="158" class="mono" font-size="10" fill="{t["accent"]}">{esc(proj["stack"])}</text>
+    <text x="254" y="158" text-anchor="end" class="mono" font-size="10" fill="{t["muted"]}">↗</text>
   </g>
 </svg>"""
 
