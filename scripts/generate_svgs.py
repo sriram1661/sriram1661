@@ -9,7 +9,7 @@ USERNAME = "sriram1661"
 GITHUB_TOKEN = os.environ.get("GH_TOKEN", "")
 OUTPUT_DIR = "assets"
 
-# Fallback slugs if a repo is private or uses a different name
+# Set 'repo' to your exact GitHub repository names (without username/) for direct URL matching
 PROJECTS = [
     {
         "keywords": ["rental", "property"],
@@ -19,7 +19,7 @@ PROJECTS = [
         "stack": "FastAPI • PostgreSQL • Docker",
     },
     {
-        "keywords": ["depression", "nlp", "social"],
+        "keywords": ["depression", "nlp", "mental"],
         "name": "Depression Detection in Social Media",
         "repo": "depression-detection",
         "desc": "NLP & ML classification pipeline identifying depressive markers in social text.",
@@ -65,6 +65,29 @@ THEMES = {
     },
 }
 
+# Distinct colors for top 4 languages
+LANG_PALETTE = ["#ff2a2a", "#f59e0b", "#7f1d1d", "#94a3b8"]
+
+# Inline 16x16 SVG icon paths for each stack item
+STACK_ICONS = {
+    "Python": '<path d="M8 1.5c-2.8 0-2.6 1.2-2.6 1.2v1.3h2.7v.5H4.2S2 4.3 2 7.2s1.9 2.8 1.9 2.8h1.1V8.5s-.1-1.9 1.9-1.9h2.6s1.8 0 1.8-1.7V3.2S11.6 1.5 8 1.5zm-1.4 1a.45.45 0 1 1 0 .9.45.45 0 0 1 0-.9z"/><path d="M8 14.5c2.8 0 2.6-1.2 2.6-1.2v-1.3H7.9v-.5h3.9s2.2.2 2.2-2.7-1.9-2.8-1.9-2.8H11v1.5s.1 1.9-1.9 1.9H6.5s-1.8 0-1.8 1.7v1.7s-.3 1.7 3.3 1.7zm1.4-1a.45.45 0 1 1 0-.9.45.45 0 0 1 0 .9z" opacity="0.72"/>',
+    "FastAPI": '<path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm-.4 3h2.8l-1.7 3h1.9L6.8 12l.7-3.5H5.7l1.9-4z"/>',
+    "Django": '<rect x="2" y="2" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.4 4.5v5.6c-.8.1-1.4-.2-1.4-.9 0-.8.5-1.2 1.2-1.2h.2V4.5H6.4zM8.8 6.8h1.1v3.6c0 1.1-.5 1.7-1.6 1.9l-.3-.8c.6-.2.8-.5.8-1.1V6.8zm0-1.8h1.1v1.1H8.8V5z"/>',
+    "PostgreSQL": '<ellipse cx="8" cy="4.2" rx="4.8" ry="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.2 4.2v7.6c0 1.1 2.1 2 4.8 2s4.8-.9 4.8-2V4.2M3.2 8c0 1.1 2.1 2 4.8 2s4.8-.9 4.8-2" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+    "MySQL": '<path d="M2.5 11.2c2.2-1.5 3.6-4.2 4.6-6.7.8 2.2 1.9 3.6 3.5 3.8.8.1 1.6-.4 2.4-1.2l.5.6c-1 1-2 1.6-3.1 1.5-1.6-.2-2.6-1.2-3.4-2.8-.9 2.2-2.2 4.2-4 5.5l-.5-.7z"/>',
+    "MongoDB": '<path d="M8 1.5s-3.5 3.6-3.5 7c0 2.3 1.4 4.1 3.1 4.6V14.5h.8v-1.4c1.7-.5 3.1-2.3 3.1-4.6 0-3.4-3.5-7-3.5-7zm0 10.6c-.2-2.8-.2-5.4 0-7.8.2 2.4.2 5 0 7.8z"/>',
+    "Redis": '<polygon points="8,2 14,5 8,8 2,5"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+    "Elasticsearch": '<path d="M12.5 5.2H4.2a2.2 2.2 0 1 1 0-4.4h7.1a6.5 6.5 0 0 1 1.2 4.4z" opacity="0.8"/><rect x="2" y="6.8" width="12" height="2.4" rx="1.2"/><path d="M12.5 10.8H4.2a2.2 2.2 0 1 0 0 4.4h7.1a6.5 6.5 0 0 0 1.2-4.4z" opacity="0.8"/>',
+    "Apache Kafka": '<circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="2.6" r="1.3"/><circle cx="12.6" cy="5.3" r="1.3"/><circle cx="12.6" cy="10.7" r="1.3"/><path d="M8 5.8V3.9M9.9 6.9l1.6-.9M9.9 9.1l1.6.9" stroke="currentColor" stroke-width="1.2"/>',
+    "Docker": '<path d="M2 8.2h12c-.2 2.8-2.2 4.8-5.5 4.8C4.4 13 2.4 11.2 2 8.2z"/><rect x="4" y="5.7" width="1.9" height="1.8"/><rect x="6.4" y="5.7" width="1.9" height="1.8"/><rect x="8.8" y="5.7" width="1.9" height="1.8"/><rect x="6.4" y="3.4" width="1.9" height="1.8"/>',
+    "Kubernetes": '<polygon points="8,1.5 13.5,4.7 13.5,11.3 8,14.5 2.5,11.3 2.5,4.7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.8"/><path d="M8 3.2v3M8 9.8v3M4.1 5.7l2.5 1.4M9.4 8.9l2.5 1.4M11.9 5.7l-2.5 1.4M6.6 8.9l-2.5 1.4" stroke="currentColor" stroke-width="1.1"/>',
+    "Terraform": '<polygon points="2.5,2.5 5.8,4.4 5.8,8.1 2.5,6.2"/><polygon points="6.5,4.8 9.8,6.7 9.8,10.4 6.5,8.5"/><polygon points="10.5,4.8 13.5,3 13.5,6.7 10.5,8.5"/><polygon points="6.5,9.3 9.8,11.2 9.8,14.8 6.5,12.9"/>',
+    "Linux": '<path d="M5.5 13.2h5l-.8-1.5c.8-1.1 1.2-2.7 1-4.3-.2-2-.9-3.9-2.7-3.9S5.5 5.4 5.3 7.4c-.2 1.6.2 3.2 1 4.3l-.8 1.5z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="7.1" cy="6.2" r=".6"/><circle cx="8.9" cy="6.2" r=".6"/><path d="M7.1 7.6c.6.4 1.2.4 1.8 0" fill="none" stroke="currentColor" stroke-width="1"/>',
+    "AWS": '<path d="M4.2 9.2h7.6a2.3 2.3 0 0 0 .3-4.6A3.4 3.4 0 0 0 5.6 4a2.6 2.6 0 0 0-1.4 5.2z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 11.4c2.8 1.9 7.2 1.9 10 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+    "GCP": '<path d="M10.2 5.4a3 3 0 0 0-5.4 1.2A2.5 2.5 0 0 0 5.2 11.5h6.1a2.4 2.4 0 0 0-.1-4.8 2.8 2.8 0 0 0-1-1.3z" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+    "Azure": '<polygon points="8.6,2.2 3.2,12.5 6.4,12.5 9.2,7.1 11.1,10.8 8.2,10.8 7.3,12.5 13.3,12.5"/>',
+}
+
 PIXEL_FONT = {
     "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
     "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
@@ -105,10 +128,10 @@ def fetch_github_stats():
         "current_streak": 1,
         "longest_streak": 3,
         "languages": [
-            ("Python", 64.0, "#ff2a2a"),
-            ("SQL", 18.0, "#dc2626"),
-            ("Shell", 11.0, "#991b1b"),
-            ("Dockerfile", 7.0, "#f87171"),
+            ("Python", 64.0, LANG_PALETTE[0]),
+            ("SQL", 18.0, LANG_PALETTE[1]),
+            ("Shell", 11.0, LANG_PALETTE[2]),
+            ("Dockerfile", 7.0, LANG_PALETTE[3]),
         ],
         "weeks": [],
         "repo_nodes": [],
@@ -174,9 +197,8 @@ def fetch_github_stats():
 
         total_bytes = sum(lang_bytes.values()) or 1
         sorted_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:4]
-        palette = ["#ff2a2a", "#dc2626", "#991b1b", "#f87171"]
         languages = [
-            (name, round((size / total_bytes) * 100, 1), palette[idx % len(palette)])
+            (name, round((size / total_bytes) * 100, 1), LANG_PALETTE[idx % len(LANG_PALETTE)])
             for idx, (name, size) in enumerate(sorted_langs)
         ]
 
@@ -217,45 +239,50 @@ def fetch_github_stats():
 
 
 def resolve_projects(repo_nodes):
-    """Match configured projects to real GitHub repository URLs and descriptions."""
+    """Match exact repo name first, then keyword against repo name only."""
     resolved = []
     for proj in PROJECTS:
         item = dict(proj)
         item["url"] = f"https://github.com/{USERNAME}/{proj['repo']}"
+        matched = None
+
+        # 1. Exact repo name match
         for node in repo_nodes:
-            haystack = f"{node['name']} {node.get('description') or ''}".lower()
-            if any(kw in haystack for kw in proj["keywords"]):
-                item["repo"] = node["name"]
-                item["url"] = node["url"]
-                if node.get("description"):
-                    item["desc"] = node["description"]
+            if node["name"].lower() == proj["repo"].lower():
+                matched = node
                 break
+
+        # 2. Keyword match against repo name only (prevents wrong matches from descriptions)
+        if not matched:
+            for node in repo_nodes:
+                rname = node["name"].lower()
+                if any(kw in rname for kw in proj["keywords"]):
+                    matched = node
+                    break
+
+        if matched:
+            item["repo"] = matched["name"]
+            item["url"] = matched["url"]
+            if matched.get("description"):
+                item["desc"] = matched["description"]
         resolved.append(item)
     return resolved
 
 
-def update_readme_links(resolved_projects):
-    """Update the 3 project links in README.md with the resolved repository URLs."""
+def update_readme_project_links(resolved_projects):
+    """Replace placeholder hrefs in README.md with the resolved repository URLs."""
     readme_path = "README.md"
     if not os.path.exists(readme_path):
         return
     with open(readme_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    links_block = (
-        f"**[Rental & Property Management API]({resolved_projects[0]['url']})** &nbsp;•&nbsp;\n"
-        f"**[Depression Detection in Social Media (ML)]({resolved_projects[1]['url']})** &nbsp;•&nbsp;\n"
-        f"**[Handwritten Digit Recognition (DL)]({resolved_projects[2]['url']})**"
-    )
+    for idx, proj in enumerate(resolved_projects):
+        pattern = rf'(<a\s+href=")[^"]*("(?:\s+[^>]*?)?>\s*<picture>\s*<source[^>]*project-{idx}-dark\.svg)'
+        content = re.sub(pattern, rf'\1{proj["url"]}\2', content, flags=re.DOTALL)
 
-    pattern = (
-        r"\*\*\[Rental & Property Management API\]\([^\)]+\)\*\*.*?"
-        r"\*\*\[Handwritten Digit Recognition \(DL\)\]\([^\)]+\)\*\*"
-    )
-    updated, count = re.subn(pattern, links_block, content, flags=re.DOTALL)
-    if count > 0 and updated != content:
-        with open(readme_path, "w", encoding="utf-8") as f:
-            f.write(updated)
+    with open(readme_path, "w", encoding="utf-8") as f:
+        f.write(content)
 
 
 def seeded_delay(seed_str, max_delay=1.6):
@@ -330,16 +357,17 @@ def build_hero_svg(theme_name):
 def build_about_stack_svg(theme_name):
     t = THEMES[theme_name]
     logs = [
-        ("HEAD -> main", "Building scalable FastAPI & PostgreSQL backends + CKA Kubernetes labs", "Now"),
+        ("HEAD -> main", "Building scalable FastAPI & Django backends + DevOps", "Now"),
         ("feat(ml-dl)", "Applied NLP & CNN modeling: Depression Detection & Digit Recognition", "Projects"),
         ("work(prod)", "Product Engineer @ Codingmart Technologies — Microservices & Elasticsearch", "2022–2025"),
         ("edu(cs)", "B.E. Computer Science & Engineering — Kongu Engineering College", "2019–2023"),
     ]
 
     stack_items = [
-        "Python", "FastAPI", "Django", "PostgreSQL", "Redis",
-        "Elasticsearch", "Kafka", "Docker", "Kubernetes", "Terraform",
-        "AWS", "GCP", "Scikit-Learn", "TensorFlow", "Linux",
+        "Python", "FastAPI", "Django", "PostgreSQL",
+        "MySQL", "MongoDB", "Redis", "Elasticsearch",
+        "Apache Kafka", "Docker", "Kubernetes", "Terraform",
+        "Linux", "AWS", "GCP", "Azure",
     ]
 
     log_nodes = []
@@ -363,20 +391,21 @@ def build_about_stack_svg(theme_name):
 
     pills = []
     for i, item in enumerate(stack_items):
-        col = i % 5
-        row = i // 5
-        px = 34 + col * 156
-        py = 294 + row * 38
-        delay = round(0.4 + i * 0.06, 2)
+        col = i % 4
+        row = i // 4
+        px = 34 + col * 196
+        py = 294 + row * 40
+        delay = round(0.4 + i * 0.05, 2)
+        icon_markup = STACK_ICONS.get(item, '<circle cx="8" cy="8" r="4"/>')
         pills.append(
             f'<g class="row" style="animation-delay:{delay}s">'
-            f'<rect x="{px}" y="{py}" width="144" height="28" rx="6" fill="{t["card"]}" stroke="{t["border"]}"/>'
-            f'<rect x="{px+10}" y="{py+10}" width="8" height="8" rx="1.5" fill="{t["accent"]}"/>'
-            f'<text x="{px+26}" y="{py+18}" class="mono" font-size="11.5" fill="{t["text"]}">{esc(item)}</text>'
+            f'<rect x="{px}" y="{py}" width="184" height="30" rx="6" fill="{t["card"]}" stroke="{t["border"]}"/>'
+            f'<g transform="translate({px+11},{py+7})" fill="{t["accent"]}" color="{t["accent"]}">{icon_markup}</g>'
+            f'<text x="{px+35}" y="{py+19.5}" class="mono" font-size="11.5" fill="{t["text"]}">{esc(item)}</text>'
             f"</g>"
         )
 
-    return f"""<svg width="840" height="425" viewBox="0 0 840 425" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="840" height="466" viewBox="0 0 840 466" xmlns="http://www.w3.org/2000/svg">
   <style>
     .mono {{ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
     .row {{ opacity: 0; animation: slideIn 0.5s ease forwards; }}
@@ -385,11 +414,11 @@ def build_about_stack_svg(theme_name):
       to {{ opacity: 1; transform: translateX(0); }}
     }}
   </style>
-  <rect x="1" y="1" width="838" height="423" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="464" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
   <text x="34" y="36" class="mono" font-size="13" font-weight="700" fill="{t["accent"]}">&gt; git log --graph --oneline --decorate</text>
   {''.join(log_nodes)}
   <line x1="34" y1="252" x2="806" y2="252" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="34" y="278" class="mono" font-size="13" font-weight="700" fill="{t["accent"]}">&gt; ls ~/stack | wc -l  <tspan fill="{t["muted"]}" font-weight="400">// 15 core technologies</tspan></text>
+  <text x="34" y="278" class="mono" font-size="13" font-weight="700" fill="{t["accent"]}">&gt; ls ~/stack | wc -l  <tspan fill="{t["muted"]}" font-weight="400">// {len(stack_items)} core technologies</tspan></text>
   {''.join(pills)}
 </svg>"""
 
@@ -528,43 +557,45 @@ def build_streak_svg(theme_name, stats):
 </svg>"""
 
 
-def build_projects_svg(theme_name, resolved_projects):
+def build_projects_header_svg(theme_name):
     t = THEMES[theme_name]
-    cards = []
-    for idx, proj in enumerate(resolved_projects):
-        px = 28 + idx * 266
-        py = 56
-        delay = round(0.2 + idx * 0.18, 2)
-        desc_lines = wrap_text(proj["desc"], max_chars=33, max_lines=3)
-        tspans = "".join(
-            f'<tspan x="{px+16}" dy="{0 if i == 0 else 16}">{esc(line)}</tspan>'
-            for i, line in enumerate(desc_lines)
-        )
-        cards.append(
-            f'<g class="card" style="animation-delay:{delay}s">'
-            f'<rect x="{px}" y="{py}" width="252" height="162" rx="10" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.5"/>'
-            f'<rect x="{px+16}" y="{py+18}" width="10" height="10" rx="2" fill="{t["accent"]}"/>'
-            f'<text x="{px+34}" y="{py+27}" class="mono" font-size="11" font-weight="700" fill="{t["text"]}">{esc(proj["name"][:27])}</text>'
-            f'<text x="{px+16}" y="{py+54}" class="mono" font-size="10.5" fill="{t["muted"]}">{tspans}</text>'
-            f'<line x1="{px+16}" y1="{py+122}" x2="{px+236}" y2="{py+122}" stroke="{t["border"]}"/>'
-            f'<text x="{px+16}" y="{py+144}" class="mono" font-size="10" fill="{t["accent"]}">{esc(proj["stack"])}</text>'
-            f"</g>"
-        )
-
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    return f"""<svg width="840" height="260" viewBox="0 0 840 260" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="840" height="44" viewBox="0 0 840 44" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .mono {{ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
+  </style>
+  <rect x="1" y="1" width="838" height="42" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+  <text x="24" y="26" class="mono" font-size="12.5" font-weight="700" fill="{t["accent"]}">&gt; gh repo list {esc(USERNAME)} --featured</text>
+  <text x="816" y="26" text-anchor="end" class="mono" font-size="10.5" fill="{t["muted"]}">synced: {esc(updated)}</text>
+</svg>"""
+
+
+def build_single_project_svg(theme_name, proj, idx):
+    t = THEMES[theme_name]
+    delay = round(0.15 + idx * 0.16, 2)
+    desc_lines = wrap_text(proj["desc"], max_chars=34, max_lines=3)
+    tspans = "".join(
+        f'<tspan x="18" dy="{0 if i == 0 else 17}">{esc(line)}</tspan>'
+        for i, line in enumerate(desc_lines)
+    )
+    return f"""<svg width="272" height="168" viewBox="0 0 272 168" xmlns="http://www.w3.org/2000/svg">
   <style>
     .mono {{ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
     .card {{ opacity: 0; animation: rise 0.55s ease forwards; }}
     @keyframes rise {{
-      from {{ opacity: 0; transform: translateY(8px); }}
+      from {{ opacity: 0; transform: translateY(6px); }}
       to {{ opacity: 1; transform: translateY(0); }}
     }}
   </style>
-  <rect x="1" y="1" width="838" height="258" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
-  <text x="28" y="34" class="mono" font-size="12.5" font-weight="700" fill="{t["accent"]}">&gt; gh repo list {esc(USERNAME)} --featured</text>
-  {''.join(cards)}
-  <text x="28" y="242" class="mono" font-size="10.5" fill="{t["muted"]}">$ git status: synced • Last auto-build: {esc(updated)}</text>
+  <g class="card" style="animation-delay:{delay}s">
+    <rect x="1" y="1" width="270" height="166" rx="10" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+    <rect x="18" y="20" width="10" height="10" rx="2" fill="{t["accent"]}"/>
+    <text x="35" y="29" class="mono" font-size="11.5" font-weight="700" fill="{t["text"]}">{esc(proj["name"][:27])}</text>
+    <text x="18" y="58" class="mono" font-size="10.5" fill="{t["muted"]}">{tspans}</text>
+    <line x1="18" y1="126" x2="254" y2="126" stroke="{t["border"]}"/>
+    <text x="18" y="148" class="mono" font-size="10" fill="{t["accent"]}">{esc(proj["stack"])}</text>
+    <text x="254" y="148" text-anchor="end" class="mono" font-size="10" fill="{t["muted"]}">↗</text>
+  </g>
 </svg>"""
 
 
@@ -572,7 +603,7 @@ def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     stats = fetch_github_stats()
     resolved_projects = resolve_projects(stats["repo_nodes"])
-    update_readme_links(resolved_projects)
+    update_readme_project_links(resolved_projects)
 
     for theme in ("dark", "light"):
         with open(f"{OUTPUT_DIR}/hero-{theme}.svg", "w", encoding="utf-8") as f:
@@ -583,8 +614,11 @@ def main():
             f.write(build_stats_svg(theme, stats))
         with open(f"{OUTPUT_DIR}/streak-{theme}.svg", "w", encoding="utf-8") as f:
             f.write(build_streak_svg(theme, stats))
-        with open(f"{OUTPUT_DIR}/projects-{theme}.svg", "w", encoding="utf-8") as f:
-            f.write(build_projects_svg(theme, resolved_projects))
+        with open(f"{OUTPUT_DIR}/projects-header-{theme}.svg", "w", encoding="utf-8") as f:
+            f.write(build_projects_header_svg(theme))
+        for idx, proj in enumerate(resolved_projects):
+            with open(f"{OUTPUT_DIR}/project-{idx}-{theme}.svg", "w", encoding="utf-8") as f:
+                f.write(build_single_project_svg(theme, proj, idx))
 
     print("Generated all dark and light profile SVGs.")
 
