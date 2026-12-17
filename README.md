@@ -33,15 +33,31 @@
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg">
-  <img alt="Featured Projects" src="./assets/projects-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/projects-header-light.svg">
+  <img alt="Featured Projects" src="./assets/projects-header-dark.svg" width="100%">
 </picture>
 
-<br/>
-
-**[Rental & Property Management API](https://github.com/sriram1661/rental-management)** &nbsp;•&nbsp;
-**[Depression Detection in Social Media (ML)](https://github.com/sriram1661/Detecting-Signs-of-Depression-in-Social-media-text)** &nbsp;•&nbsp;
-**[Handwritten Digit Recognition (DL)](https://github.com/sriram1661/Hand-written-digit-recognition)**
+<a href="https://github.com/sriram1661/RentalManagement-BE">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-0-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/project-0-light.svg">
+    <img alt="Rental & Property Management API" src="./assets/project-0-dark.svg" width="32%">
+  </picture>
+</a>
+<a href="https://github.com/sriram1661/Detecting-Signs-of-Depression-in-Social-media-text">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/project-1-light.svg">
+    <img alt="Depression Detection in Social Media" src="./assets/project-1-dark.svg" width="32%">
+  </picture>
+</a>
+<a href="https://github.com/sriram1661/Hand-written-digit-recognition">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/project-2-light.svg">
+    <img alt="Handwritten Digit Recognition" src="./assets/project-2-dark.svg" width="32%">
+  </picture>
+</a>
 
 </div>
