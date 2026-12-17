@@ -44,15 +44,13 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/project-0-light.svg">
     <img alt="Rental & Property Management API" src="./assets/project-0-dark.svg" width="32%">
   </picture>
-</a>
-<a href="https://github.com/sriram1661/Detecting-Signs-of-Depression-in-Social-media-text">
+</a><a href="https://github.com/sriram1661/Detecting-Signs-of-Depression-in-Social-media-text">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/project-1-light.svg">
     <img alt="Depression Detection in Social Media" src="./assets/project-1-dark.svg" width="32%">
   </picture>
-</a>
-<a href="https://github.com/sriram1661/Hand-written-digit-recognition">
+</a><a href="https://github.com/sriram1661/Hand-written-digit-recognition">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-2-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/project-2-light.svg">
