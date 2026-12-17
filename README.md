@@ -38,7 +38,7 @@
   <img alt="Featured Projects" src="./assets/projects-header-dark.svg" width="100%">
 </picture>
 
-<a href="https://github.com/sriram1661/RentalManagement-BE">
+<a href="https://github.com/sriram1661/rental-management">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/project-0-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/project-0-light.svg">
